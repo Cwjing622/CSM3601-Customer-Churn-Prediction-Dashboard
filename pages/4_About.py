@@ -1,38 +1,43 @@
 import streamlit as st
 
-# 设置页面配置
-st.set_page_config(
-    page_title="Project Overview & Documentation",
-    page_icon="📜",
-    layout="wide",
-    initial_sidebar_state="expanded"
-)
-
 # ==========================================
-# 🎨 1. BALANCED ACADEMIC STYLING (呼吸感舒适版)
+# 1. UI LAYOUT & FRAMEWORK DESIGN STYLING
 # ==========================================
 st.markdown("""
     <style>
-    /* 恢复全局自然的间距，让1、2、3部分完美呼吸 */
+    /* Optimize global blockcontainer padding for natural spacing */
     .block-container { padding-top: 1.5rem; padding-bottom: 1.5rem; }
     
-    /* 学术风格模块分割线 */
+    /* Academic style section divider */
     .premium-divider { 
         border: 0; height: 1px; 
         background: linear-gradient(to right, #262730, #111115); 
         margin: 1.5rem 0 !important;
     }
     
-    /* 1. 项目大纲顶栏 Banner */
+    /* 1. Project brief statement top banner layout */
     .project-summary-banner {
         background: linear-gradient(135deg, #12131a 0%, #0d0e14 100%);
         border-left: 5px solid #007bff; border-top: 1px solid #232530;
         border-right: 1px solid #14151c; border-bottom: 1px solid #14151c;
-        padding: 20px; border-radius: 8px; margin-bottom: 5px;
+        padding: 20px; border-radius: 8px; margin-bottom: 15px;
     }
     .summary-text { color: #e2e2e9; font-size: 14px; line-height: 1.6; font-weight: 500; margin: 0; }
     
-    /* 2. 研究流向小方盒 */
+    /* Compact summary analytics matrix grid layout */
+    .summary-grid-container {
+        display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 5px;
+    }
+    @media (max-width: 768px) {
+        .summary-grid-container { grid-template-columns: repeat(2, 1fr); }
+    }
+    .summary-grid-item {
+        background: #16171d; border: 1px solid #252730; border-radius: 6px; padding: 12px;
+    }
+    .summary-grid-label { color: #8a8a98; font-size: 11px; font-weight: 600; text-transform: uppercase; margin-bottom: 2px; }
+    .summary-grid-value { color: #ffffff; font-size: 13px; font-weight: 700; }
+    
+    /* 2. Research pipeline dataflow workflow stage blocks */
     .workflow-stage-box {
         background: #16171d; border: 1px solid #2a2c36; border-radius: 8px;
         padding: 14px 10px; text-align: center; height: 100%;
@@ -44,7 +49,7 @@ st.markdown("""
     .stage-title { color: #ffffff; font-size: 14px; font-weight: 700; margin: 6px 0 4px 0; }
     .stage-desc { color: #8a8a98; font-size: 12px; line-height: 1.3; }
     
-    /* 3. 技术工具栈切边卡片 */
+    /* 3. Technology tools environment infrastructure registry card */
     .tech-layer-card {
         background: #14151b; border-top: 3px solid #17a2b8; border-radius: 6px;
         padding: 16px; height: 100%;
@@ -54,7 +59,7 @@ st.markdown("""
     .layer-sub { color: #17a2b8; font-size: 12px; font-weight: 600; margin: 2px 0 8px 0; }
     .layer-body { color: #b9b9c3; font-size: 13px; line-height: 1.4; }
     
-    /* 4. 研究价值模块卡片 */
+    /* 4. Strategic data driven value module layout */
     .project-value-card {
         background: linear-gradient(135deg, #1a1712 0%, #100f0b 100%);
         border-left: 5px solid #ffc107; border-top: 1px solid #332d1e;
@@ -62,12 +67,12 @@ st.markdown("""
         padding: 20px; border-radius: 8px;
     }
     
-    /* 5. 局部精准锁定：只让第4部分的卡片紧凑往上移，防止大片空白 */
+    /* 5. Institutional context and academic validation matrix */
     .academic-provenance-card {
         background: linear-gradient(135deg, #16171d 0%, #111217 100%);
         border: 1px solid #252730; border-top: 3px solid #6c757d; border-radius: 8px;
         padding: 18px 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.4);
-        margin-top: -8px !important;  /* 局部精准向上提拉 */
+        margin-top: -8px !important;
         margin-bottom: 0px !important;
     }
     .prov-meta-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; }
@@ -81,14 +86,14 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 # ==========================================
-# 🏛️ 2. PAGE HEADER & HIERARCHY
+# 2. PAGE HEADER & HIERARCHY
 # ==========================================
-st.title("📜 Project Overview & Documentation")
+st.title("Project Overview & Documentation")
 st.caption("Academic Specifications | System Methodology Workflow & Library Dependencies")
 st.markdown('<div class="premium-divider" style="margin-top:0.5rem; margin-bottom:1.5rem;"></div>', unsafe_allow_html=True)
 
 # ==========================================
-# 🌟 3. PROJECT OVERVIEW BANNER (项目研究背景)
+# 3. PROJECT OVERVIEW BANNER & SUMMARY
 # ==========================================
 st.markdown("""
     <div class="project-summary-banner">
@@ -99,10 +104,40 @@ st.markdown("""
     </div>
 """, unsafe_allow_html=True)
 
+# Aligned structured project telemetry overview parameters
+st.markdown("""
+    <div class="summary-grid-container">
+        <div class="summary-grid-item">
+            <div class="summary-grid-label">📊 Target Dataset</div>
+            <div class="summary-grid-value">Telco Customer Churn</div>
+        </div>
+        <div class="summary-grid-item">
+            <div class="summary-grid-value-box">
+                <div class="summary-grid-label">🔢 Dataset Size</div>
+                <div class="summary-grid-value">7,032 records</div>
+            </div>
+        </div>
+        <div class="summary-grid-item">
+            <div class="summary-grid-value-box">
+                <div class="summary-grid-label">🎯 Target Variable</div>
+                <div class="summary-grid-value">Churn (Binary)</div>
+            </div>
+        </div>
+        <div class="summary-grid-item">
+            <div class="summary-grid-value-box">
+                <div class="summary-grid-label">🤖 Selected Model</div>
+                <div class="summary-grid-value">Logistic Regression</div>
+            </div>
+        </div>
+    </div>
+""", unsafe_allow_html=True)
+
+st.markdown('<div class="premium-divider" style="margin-top:0.8rem !important;"></div>', unsafe_allow_html=True)
+
 # ==========================================
-# 🧠 4. SECTION 1: METHODOLOGY & WORKFLOW (研究方法与步骤)
+# 4. SECTION 1: METHODOLOGY & WORKFLOW
 # ==========================================
-st.markdown("### 🧠 1. Methodology & Data Workflow")
+st.markdown("### 1. Methodology & Data Workflow")
 st.caption("The sequence of categorical and numerical alignment executed during live inference routing.")
 
 w_col1, w_col2, w_col3, w_col4 = st.columns(4, gap="small")
@@ -146,9 +181,9 @@ with w_col4:
 st.markdown('<div class="premium-divider"></div>', unsafe_allow_html=True)
 
 # ==========================================
-# 🛠️ 5. SECTION 2: THREE-LAYER TECH STACK (技术栈划分)
+# 5. SECTION 2: THREE-LAYER TECH STACK
 # ==========================================
-st.markdown("### 🛠️ 2. Tech Stack Registry")
+st.markdown("### 2. Tech Stack Registry")
 st.caption("Core technical tools and environment dependencies verified for running this project.")
 
 t_col1, t_col2, t_col3 = st.columns(3, gap="medium")
@@ -189,9 +224,9 @@ with t_col3:
 st.markdown('<div class="premium-divider"></div>', unsafe_allow_html=True)
 
 # ==========================================
-# 📈 6. SECTION 3: PROJECT VALUE & ANALYSIS (核心研究与应用价值)
+# 6. SECTION 3: PROJECT VALUE & ANALYSIS
 # ==========================================
-st.markdown("### 📈 3. Project Value & Application Analysis")
+st.markdown("### 3. Project Value & Application Analysis")
 st.caption("Evaluating the analytical advantages of applying predictive classifiers to behavioral datasets.")
 
 st.markdown("""
@@ -206,12 +241,11 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 # ==========================================
-# 🏛️ 7. SECTION 4: ACADEMIC PROVENANCE (局部精细提拉版)
+# 7. SECTION 4: ACADEMIC PROVENANCE
 # ==========================================
-# 用带一点点上边距的普通分割线过渡，不再大幅度破坏呼吸感
 st.markdown('<div class="premium-divider" style="margin-top: 1.8rem !important; margin-bottom: 0.8rem !important;"></div>', unsafe_allow_html=True)
 
-st.markdown("### 🏛️ 4. Academic Project Provenance")
+st.markdown("### 4. Academic Project Provenance")
 
 st.markdown("""
     <div class="academic-provenance-card">
@@ -236,6 +270,5 @@ st.markdown("""
     </div>
 """, unsafe_allow_html=True)
 
-# 页脚优雅留白
 st.markdown("<div style='margin-top: 30px;'></div>", unsafe_allow_html=True)
 st.caption("<p style='text-align: center; color: #5a5a66; font-size: 11px;'>Universiti Putra Malaysia • CSM3601 AI Project Capstone System Documentation Center</p>", unsafe_allow_html=True)

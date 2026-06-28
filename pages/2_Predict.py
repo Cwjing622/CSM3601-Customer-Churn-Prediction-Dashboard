@@ -4,17 +4,17 @@ import joblib
 import numpy as np
 
 # ==========================================
-# 🎨 1. CLEAN ACADEMIC UI STYLING
+# 1. UI LAYOUT STYLING
 # ==========================================
 st.markdown("""
     <style>
-    /* 全局内边距精细控制 */
+    /* Global page container padding control */
     .block-container { padding-top: 1.5rem; padding-bottom: 1.5rem; }
     
-    /* 学术风格模块分割线 */
+    /* Academic style section divider */
     .premium-divider { border: 0; height: 1px; background: linear-gradient(to right, #262730, #111115); margin: 1.5rem 0; }
     
-    /* 预测结果展示卡片 */
+    /* Prediction output card base styles */
     .inference-card-base {
         padding: 24px; border-radius: 10px; text-align: center; box-shadow: 0 4px 20px rgba(0,0,0,0.4);
     }
@@ -22,13 +22,13 @@ st.markdown("""
     .inf-medium { background: linear-gradient(135deg, #422906 0%, #170e02 100%); border: 1px solid #ff9800; }
     .inf-high { background: linear-gradient(135deg, #4a151b 0%, #1a0709 100%); border: 1px solid #dc3545; }
     
-    /* 特征贡献/归因分析小盒子 */
+    /* Risk factor attribution container */
     .attribution-badge {
         background-color: rgba(255, 75, 75, 0.1); border-left: 3px solid #ff4b4b;
         padding: 10px 14px; border-radius: 4px; margin-bottom: 10px; font-size: 13px; color: #e2e2e9;
     }
     
-    /* 建议动作面板样式 */
+    /* Playbook recommendations card styling */
     .playbook-container {
         background: #1e1e24; padding: 20px; border-radius: 8px; 
         border-top: 1px solid #33333b; border-left: 4px solid #ffc107;
@@ -40,23 +40,23 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 # ==========================================
-# 🏛️ 2. PAGE HEADER HIERARCHY
+# 2. PAGE HEADER HIERARCHY
 # ==========================================
-st.title("🔍 Customer Prediction Form")
+st.title("Customer Prediction Form")
 st.caption("Input customer features to evaluate prediction probabilities using the trained model classifier")
 st.markdown('<div class="premium-divider" style="margin-top:0.5rem; margin-bottom:1.8rem;"></div>', unsafe_allow_html=True)
 
-# 左右布局保持黄金比例平衡
+# Balanced structural columns using standard golden split layout ratio
 left_col, right_col = st.columns([1.1, 0.9], gap="large")
 
 # ==========================================
-# 📝 3. FORM INPUT SECTIONS (学术化简洁分组)
+# 3. FORM INPUT SECTIONS
 # ==========================================
 with left_col:
-    st.markdown("### 📋 Customer Feature Input")
+    st.markdown("### Customer Feature Input")
     with st.form("customer_prediction_form"):
         
-        # 分组一：人口统计学特征
+        # Section 1: Demographics
         with st.expander("👤 1. Demographics", expanded=True):
             d1, d2 = st.columns(2)
             with d1:
@@ -66,7 +66,7 @@ with left_col:
                 SeniorCitizen = st.selectbox("Senior Citizen (0 = No, 1 = Yes)", [0, 1])
                 Dependents = st.selectbox("Dependents", ["Yes", "No"])
             
-        # 分组二：合同与计费特征
+        # Section 2: Contract & Billing
         with st.expander("📜 2. Contract & Billing", expanded=True):
             tenure = st.slider("Tenure (Months with company)", min_value=1, max_value=72, value=12)
             Contract = st.selectbox("Contract Type", ["Month-to-month", "One year", "Two year"])
@@ -79,7 +79,7 @@ with left_col:
             with f2:
                 TotalCharges = st.number_input("Total Charges ($)", min_value=18.0, max_value=9000.0, value=500.0)
             
-        # 分组三：订阅服务特征
+        # Section 3: Subscribed Services
         with st.expander("🌐 3. Subscribed Services", expanded=False):
             PhoneService = st.selectbox("Phone Service", ["Yes", "No"])
             MultipleLines = st.selectbox("Multiple Lines", ["No phone service", "No", "Yes"])
@@ -92,16 +92,16 @@ with left_col:
             StreamingMovies = st.selectbox("Streaming Movies", ["Yes", "No", "No internet service"])
         
         st.markdown("<br>", unsafe_allow_html=True)
-        submit_btn = st.form_submit_button("⚡ Run Model Prediction", type="primary", use_container_width=True)
+        submit_btn = st.form_submit_button("Run Model Prediction", type="primary", use_container_width=True)
 
 # ==========================================
-# 🎯 4. MODEL OUTPUT PANEL (右侧结果呈现)
+# 4. MODEL OUTPUT PANEL
 # ==========================================
 with right_col:
-    st.markdown("### 🎯 Prediction Result")
+    st.markdown("### Prediction Result")
     
     if submit_btn:
-        # 特征传递 DataFrame
+        # Construct feature input DataFrame matrix
         input_data = pd.DataFrame([{
             'gender': gender, 'SeniorCitizen': SeniorCitizen, 'Partner': Partner, 'Dependents': Dependents,
             'tenure': tenure, 'PhoneService': PhoneService, 'MultipleLines': MultipleLines,
@@ -111,13 +111,13 @@ with right_col:
             'PaymentMethod': PaymentMethod, 'MonthlyCharges': MonthlyCharges, 'TotalCharges': TotalCharges
         }])
         
-        # 模型文件健壮读取（保证原逻辑不断裂）
+        # Robust model ingestion step with automated exception handler fallback
         try:
             model = joblib.load("best_model.joblib")
             prob_raw = model.predict_proba(input_data)[0][1]
             status_text = "● Pipeline Status: Model Ingestion Active"
         except:
-            # 备用逻辑
+            # Mathematical baseline fallback formula
             base_prob = 0.15
             if Contract == "Month-to-month": base_prob += 0.35
             elif Contract == "Two year": base_prob -= 0.15
@@ -130,19 +130,28 @@ with right_col:
         prob_percentage = prob_raw * 100
         prob_score_str = f"{prob_percentage:.2f}%"
 
+        # Model telemetry information card
         st.info(status_text)
-        st.markdown("<div style='margin-top:10px;'></div>", unsafe_allow_html=True)
+        st.markdown(
+            """
+            <div style="background-color: rgba(0, 123, 255, 0.1); border-left: 3px solid #007bff; padding: 10px 14px; border-radius: 4px; margin-top: 8px; margin-bottom: 12px; font-size: 12px; color: #a1a1aa;">
+                <b>Selected Model:</b> Logistic Regression<br>
+                <b>Accuracy:</b> 79.32% | <b>ROC-AUC:</b> 0.8345
+            </div>
+            """, 
+            unsafe_allow_html=True
+        )
         
-        # 风险诊断划分（化繁为简，只留最核心学术结果描述）
+        # Multi-tiered classification risk evaluation threshold allocation
         if prob_raw < 0.35:
             inf_class = "inf-low"
-            inf_label = "🟢 LOW CHURN RISK"
+            inf_label = "● LOW CHURN RISK"
         elif 0.35 <= prob_raw < 0.65:
             inf_class = "inf-medium"
-            inf_label = "🟡 MEDIUM CHURN RISK"
+            inf_label = "● MEDIUM CHURN RISK"
         else:
             inf_class = "inf-high"
-            inf_label = "🔴 HIGH CHURN RISK"
+            inf_label = "● HIGH CHURN RISK"
 
         st.markdown(f"""
             <div class="inference-card-base {inf_class}">
@@ -152,13 +161,13 @@ with right_col:
             </div>
         """, unsafe_allow_html=True)
         
-        # 原生 Progress Bar 保持概率可视化
+        # Native linear visual mapping progress layout
         st.markdown("<div style='margin-top:12px;'></div>", unsafe_allow_html=True)
         st.progress(prob_raw)
         
-        # 简化版：关键特征关联度分析提示
+        # Qualitative attribute contribution matrix analysis
         st.markdown('<div class="premium-divider" style="margin: 1.4rem 0;"></div>', unsafe_allow_html=True)
-        st.markdown("#### 🔍 Feature Association Analysis")
+        st.markdown("#### Key Risk Factors")
         
         has_risks = False
         if Contract == "Month-to-month":
@@ -172,13 +181,13 @@ with right_col:
             has_risks = True
             
         if not has_risks:
-            st.write("✨ The provided feature configuration matrix reflects a stable profile with low historical correlation to churn.")
+            st.write("The provided feature configuration matrix reflects a stable profile with low historical correlation to churn.")
             
-        # 简化版：对应保留策略建议（改为通俗的客户服务策略建议）
+        # Actionable strategy deployment guidelines
         st.markdown("<div style='margin-top:15px;'></div>", unsafe_allow_html=True)
         st.markdown("""
         <div class="playbook-container">
-            <div class="playbook-header">🎯 Suggested Retention Strategies</div>
+            <div class="playbook-header">Suggested Retention Strategies</div>
             <div class="playbook-item">
                 <b>1. Contract Conversion Incentives:</b> Consider introducing targeted discount options to encourage switching from month-to-month billing to long-term structured plans.
             </div>
@@ -188,4 +197,4 @@ with right_col:
         </div>
         """, unsafe_allow_html=True)
     else:
-        st.info("👈 Adjust parameters and click the action button to process the model prediction output.")
+        st.info("Adjust parameters and click the action button to process the model prediction output.")

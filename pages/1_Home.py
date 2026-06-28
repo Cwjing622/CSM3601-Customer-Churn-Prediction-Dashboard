@@ -1,32 +1,24 @@
 import streamlit as st
 
-# 设置页面配置（如果在主应用入口中已经设置，可根据实际情况保留或调整）
-st.set_page_config(
-    page_title="Customer Churn Prediction Dashboard",
-    page_icon="🎯",
-    layout="wide",
-    initial_sidebar_state="expanded"
-)
-
 # ==========================================
-# 🎨 1. CLEAN ACADEMIC DASHBOARD STYLING
+# 1. UI LAYOUT STYLING
 # ==========================================
 st.markdown("""
     <style>
-    /* 全局页面内边距优化，提升视觉呼吸感 */
+    /* Optimize global page padding for visual balance */
     .block-container { padding-top: 1.8rem; padding-bottom: 2rem; }
     
-    /* 学术风格模块分割线 */
+    /* Academic style section divider */
     .premium-divider { border: 0; height: 1px; background: linear-gradient(to right, #262730, #111115); margin: 1.5rem 0; }
     
-    /* 项目状态标签样式 */
+    /* Project status badge styling */
     .status-pill {
         display: inline-block; padding: 4px 12px; border-radius: 50px;
         font-size: 12px; font-weight: 600; margin-right: 8px;
     }
     .pill-active { background-color: rgba(40, 167, 69, 0.15); color: #28a745; border: 1px solid rgba(40, 167, 69, 0.3); }
     
-    /* 指标展示卡片样式（保留精致暗色调，去除企业级宣传气味） */
+    /* KPI metric container styling */
     .metric-summary-box {
         background-color: #16171d;
         padding: 20px;
@@ -44,13 +36,13 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 # ==========================================
-# 🏛️ 2. PROJECT TITLE & ACADEMIC HIERARCHY
+# 2. PROJECT TITLE & HIERARCHY
 # ==========================================
-st.title("🎯 Customer Churn Prediction Dashboard")
+st.title("Customer Churn Prediction Dashboard")
 st.caption("Machine Learning Project | Final Coursework Submission Workspace")
 
 # ==========================================
-# 🟢 3. PROJECT RUNTIME STATUS (Simplified)
+# 3. PROJECT RUNTIME STATUS (Simplified)
 # ==========================================
 st.markdown("<div style='margin-top: 10px;'></div>", unsafe_allow_html=True)
 status_col1, status_col2 = st.columns([1.5, 0.5])
@@ -64,9 +56,9 @@ with status_col1:
 st.markdown('<div class="premium-divider" style="margin-top:0.6rem; margin-bottom:1.5rem;"></div>', unsafe_allow_html=True)
 
 # ==========================================
-# 📊 4. EXPERIMENT METRICS OVERVIEW
+# 4. EXPERIMENT METRICS OVERVIEW
 # ==========================================
-# 朴实呈现核心数据集与选定模型的基准指标
+# Baseline performance indicators aligned with final project report documentation
 kpi_col1, kpi_col2, kpi_col3, kpi_col4 = st.columns(4, gap="medium")
 
 with kpi_col1:
@@ -108,12 +100,12 @@ with kpi_col4:
 st.markdown('<div class="premium-divider" style="margin: 1.5rem 0;"></div>', unsafe_allow_html=True)
 
 # ==========================================
-# 📋 5. PROJECT ARCHITECTURE & DESCRIPTION
+# 5. PROJECT ARCHITECTURE & DESCRIPTION
 # ==========================================
 layout_left, layout_right = st.columns([1.2, 0.8], gap="large")
 
 with layout_left:
-    st.markdown("### 📋 Project Description")
+    st.markdown("### Project Description")
     st.markdown("""
     This project focuses on predicting customer churn using historical data. By analyzing key customer attributes—such as demographic backgrounds, contract types, billing structures, and subscribed service modules—the machine learning model identifies classification trends to determine whether a customer is likely to discontinue their subscription.
     
@@ -121,18 +113,18 @@ with layout_left:
     """)
     
     st.markdown("<br>", unsafe_allow_html=True)
-    st.markdown("#### 🎯 Core Objectives:")
+    st.markdown("#### Core Objectives:")
     st.markdown("- **Churn Classification:** Implement binary classification models to predict user attrition flags.")
-    st.markdown("- **Feature Association:** Evaluate which behavioral variables (e.g., tenure length, contract types) correlate most significantly with churn outcomes.")
+    st.markdown("- **Key Risk Factors:** Evaluate which behavioral variables (e.g., tenure length, contract types) correlate most significantly with churn outcomes.")
     st.markdown("- **Analytical Insights:** Provide a user-friendly evaluation interface suitable for testing user profiles against the trained model weights.")
 
 with layout_right:
-    st.markdown("### 🧭 Dashboard Navigation")
+    st.markdown("### Dashboard Navigation")
     st.info("""
     Use the sidebar panel on the left to navigate between different stages of the project:
     
-    1. **🎯 Home Page:** Current summary of the project scope, model indicators, and data overview.
-    2. **🔍 Predict Page:** Interactive test form to evaluate live customer profiles using the selected classifier.
-    3. **📊 Analytics Page:** Detailed experimental report showcasing model comparison tables, confusion matrices, and validation curves.
-    4. **📜 About Page:** Overview of project documentation, methodology workflow, and library dependencies.
+    1. **Home Page:** Current summary of the project scope, model indicators, and data overview.
+    2. **Predict Page:** Interactive test form to evaluate live customer profiles using the selected classifier.
+    3. **Analytics Page:** Detailed experimental report showcasing model comparison tables, confusion matrices, and validation curves.
+    4. **About Page:** Overview of project documentation, methodology workflow, and library dependencies.
     """)
